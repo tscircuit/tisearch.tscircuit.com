@@ -9,6 +9,7 @@ import { CATEGORY_DEFINITIONS, CATEGORY_BY_PATH } from "../categories"
 import type { Env, NormalizedPart } from "../types"
 import { compatibilityFields } from "./ti-fields"
 import { isAnalogSwitch } from "./analog-switch"
+import { hasTopologyToken } from "./hasTopologyToken"
 import {
   ROUTE_TO_TABLE,
   TABLE_CONFIGS,
@@ -425,9 +426,10 @@ async function readParts(
 }
 const belongs = (row: Record<string, any>, table: string) => {
   if (table === "analog_switch") return isAnalogSwitch(row)
-  if (table === "boost_converter") return /^boost$/i.test(String(row.topology))
+  if (table === "boost_converter")
+    return hasTopologyToken(row.topology, "boost")
   if (table === "buck_boost_converter")
-    return /^buck[ -]boost$/i.test(String(row.topology))
+    return hasTopologyToken(row.topology, "buckboost")
   if (table === "arm_processor")
     return /\b(?:Arm|Cortex-[AMR]\d)/i.test(String(row.cpu_core))
   if (table === "risc_v_processor")

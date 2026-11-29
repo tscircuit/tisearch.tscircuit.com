@@ -147,7 +147,12 @@ export function compatibilityFields(
     flash_size_bytes:
       part.flash_size_bytes ??
       number(
-        ["Nonvolatile memory (kB)", "Flash memory", "Flash"],
+        [
+          "Nonvolatile memory",
+          "Nonvolatile memory (kB)",
+          "Flash memory",
+          "Flash",
+        ],
         undefined,
         "bytes",
       ),

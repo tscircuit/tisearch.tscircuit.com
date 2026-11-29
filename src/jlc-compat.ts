@@ -85,7 +85,12 @@ export function standardFields(
     output_type: text(spec("Output options", "Output type")),
     cpu_core: text(spec("CPU", "CPU core", "Core")),
     flash_size_bytes: bytes(
-      spec("Nonvolatile memory (kB)", "Flash memory", "Flash"),
+      spec(
+        "Nonvolatile memory",
+        "Nonvolatile memory (kB)",
+        "Flash memory",
+        "Flash",
+      ),
     ),
     ram_size_bytes: bytes(spec("RAM", "RAM (kB)")),
     topology: text(spec("Topology")),
