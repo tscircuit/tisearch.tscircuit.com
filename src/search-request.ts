@@ -92,9 +92,12 @@ export const createSearchRequest = (
       postFilters[name] = value
     }
   }
-  const pins = p.get("pin_count") || p.get("num_pins")
-  if (pins && pins !== "All")
-    postFilters.num_pins = String(integer(pins, 0, 1, 10000))
+  const rawPinCount = p.get("pin_count")?.trim()
+  const rawNumPins = p.get("num_pins")?.trim()
+  const pins =
+    (rawPinCount && rawPinCount !== "All" ? rawPinCount : undefined) ??
+    (rawNumPins && rawNumPins !== "All" ? rawNumPins : undefined)
+  if (pins) postFilters.num_pins = String(integer(pins, 0, 1, 10000))
   const parametricFilters: SearchRequest["parametricFilters"] = []
   for (const [name, value] of p) {
     const match = /^param_(\d+)_(\d+)$/.exec(name)
@@ -103,17 +106,19 @@ export const createSearchRequest = (
     const id = Number(match[2])
     if (!Number.isSafeInteger(id))
       throw new SearchInputError("Invalid parameter ID")
+    const valueIds = [
+      ...new Set(
+        value
+          .split(",")
+          .map((v) => v.trim())
+          .filter(Boolean),
+      ),
+    ].sort()
+    if (valueIds.length === 0) continue
     parametricFilters.push({
       categoryId: match[1],
       parameterId: id,
-      valueIds: [
-        ...new Set(
-          value
-            .split(",")
-            .map((v) => v.trim())
-            .filter(Boolean),
-        ),
-      ].sort(),
+      valueIds,
     })
   }
   parametricFilters.sort(

@@ -120,7 +120,8 @@ export class TiClient {
     const header =
       response.headers.get("x-ratelimit-remaining") ??
       response.headers.get("ratelimit-remaining")
-    const n = header === null ? NaN : Number(header)
+    const trimmedHeader = header?.trim()
+    const n = trimmedHeader ? Number(trimmedHeader) : NaN
     const expiry = Number(response.headers.get("x-ti-cache-expires-at"))
     return {
       data,

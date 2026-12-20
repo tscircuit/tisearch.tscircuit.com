@@ -35,7 +35,9 @@ const parseExtraAttributes = (
 
   try {
     const parsed = JSON.parse(extra)
-    return parsed?.attributes && typeof parsed.attributes === "object"
+    return parsed?.attributes &&
+      typeof parsed.attributes === "object" &&
+      !Array.isArray(parsed.attributes)
       ? parsed.attributes
       : {}
   } catch {
@@ -92,7 +94,7 @@ export const getDisplayDriverMaxResolution = ({
       width: Number(match[1]),
       height: Number(match[2]),
     }),
-  )
+  ).filter((resolution) => resolution.width > 0 && resolution.height > 0)
   const largestDescriptionResolution = getLargestResolution(
     descriptionResolutions,
   )

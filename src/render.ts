@@ -29,7 +29,7 @@ const renderBreadcrumbs = (pathname: string): string =>
       (part, index, parts) =>
         `<span><span class="px-0.5 text-gray-500">/</span>${
           index === parts.length - 1
-            ? `<a href="/${parts.slice(0, index + 1).join("/")}">${escapeHtml(part)}</a>`
+            ? `<a href="${escapeHtml(`/${parts.slice(0, index + 1).join("/")}`)}">${escapeHtml(part)}</a>`
             : `<span class="px-0.5 text-gray-500">${escapeHtml(part)}</span>`
         }</span>`,
     )
